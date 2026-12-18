@@ -1,0 +1,12 @@
+.DS_Store
+.build/
+.swiftpm/
+build/
+dist/
+*.pkg
+*.dylib
+__pycache__/
+tool/assets/maps/*
+!tool/assets/maps/.gitkeep
+tool/assets/saves/*
+!tool/assets/saves/.gitkeep
