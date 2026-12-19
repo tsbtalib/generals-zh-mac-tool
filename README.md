@@ -10,18 +10,10 @@ I wanted to play **C&C Generals: Zero Hour** on my M1 MacBook the same way I use
 
 Grab the latest from **[Releases](https://github.com/tsbtalib/generals-zh-mac-tool/releases/latest)**:
 
-### 🎮 Easiest: one-click setup
-**`Generals-Zero-Hour-Setup-v1.2.pkg`**: double-click it and you get the game engine ([GeneralsX](https://github.com/fbraz3/GeneralsX)) and this tool, with Live Game already turned on.
+- 📦 `GeneralsZH-Tool-mac-v1.1.zip`: the app. Unzip it and drag it to Applications.
+- 💰 `GeneralsZH-LiveGame-helper-v1.1.zip`: optional, for the Live Game cash page. Unzip it and run `./enable_live_game.sh`.
 
-When the tool opens it says **"Let's find your game"**. Click **Find automatically** and it grabs your copy from Steam, CrossOver / Whisky, a USB drive or Downloads. Then **Best settings → Play**. That's it 🚀
-
-> 🎮 You need your **own copy** of C&C Generals + Zero Hour (Steam / EA app / a Windows PC). No game files are included, and they never will be.
-
-### 🧰 Already have GeneralsX?
-- 📦 `GeneralsZH-Tool-mac-v1.2.zip`: just the tool. Unzip it and drag it to Applications.
-- 💰 `GeneralsZH-LiveGame-helper-v1.1.zip`: optional, for the Live Game cash page. Run `./enable_live_game.sh`.
-
-Needs an Apple Silicon Mac (M1 or newer). The setup `.pkg` needs macOS 15+, and the tool alone runs on macOS 13+.
+Needs an Apple Silicon Mac (M1 or newer) with macOS 13+, and [GeneralsX](https://github.com/fbraz3/GeneralsX) with your own game files.
 
 > 🛡️ The app isn't notarized by Apple (yet), so the first time macOS will say it *"can't be opened"*. Go to **System Settings → Privacy & Security** and click **Open Anyway**. You only have to do it once.
 

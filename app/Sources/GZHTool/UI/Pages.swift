@@ -8,7 +8,6 @@ struct HomePage: View {
     var body: some View {
         let zh = m.games[.zerohour]
         VStack(alignment: .leading, spacing: 16) {
-            if m.games[.zerohour] == nil || m.games[.generals] == nil { SetupCard() }
             // hero: tinted glass from the palette
             VStack(alignment: .leading, spacing: 14) {
                 HStack {
@@ -452,61 +451,6 @@ struct SettingsPage: View {
                 InfoLine(label: "Version", value: Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "dev")
                 InfoLine(label: "Engine", value: "GeneralsX (native Apple Silicon)")
                 InfoLine(label: "Backups", value: Paths.short(Paths.backups))
-            }
-        }
-    }
-}
-
-// MARK: - First-run setup (bring your own game)
-
-struct SetupCard: View {
-    @EnvironmentObject var m: AppModel
-    @State private var working: String?
-
-    var body: some View {
-        Card {
-            HStack(spacing: 12) {
-                IconTile(symbol: "shippingbox.fill", color: C3.amber)
-                VStack(alignment: .leading, spacing: 2) {
-                    Text("Let's find your game 🎮").font(.system(size: 16.5, weight: .bold)).foregroundStyle(C3.text)
-                    Text("The tool copies your own copy into ~/GeneralsX, once").font(.system(size: 13)).foregroundStyle(C3.secondary)
-                }
-            }
-            ForEach([Game.zerohour, .generals]) { g in
-                InfoLine(label: g.short, value: m.games[g] != nil ? "Ready ✓" : "Not found",
-                         color: m.games[g] != nil ? C3.teal : C3.amber)
-            }
-            HStack(spacing: 10) {
-                PrimaryButton(title: working ?? "Find automatically", symbol: "magnifyingglass", color: C3.teal, busy: working != nil) {
-                    run(GameSetup.searchRoots, label: "Searching…")
-                }
-                TintButton(title: "Choose folder…", symbol: "folder", color: C3.accent) {
-                    if let u = GameSetup.pickFolder() { run([u], label: "Copying…", depth: 8) }
-                }
-                TintButton(title: "Get the game", symbol: "cart", color: C3.violet) { NSWorkspace.shared.open(GameSetup.storeURL) }
-            }
-            Note(text: "Works with Steam, the EA app, a CrossOver / Whisky bottle, or a game folder copied from a Windows PC. You need both Generals and Zero Hour (about 2 GB). No game files come with this app.")
-        }
-    }
-
-    private func run(_ roots: [URL], label: String, depth: Int = 6) {
-        guard working == nil else { return }
-        working = label
-        let missing = Game.allCases.filter { m.games[$0] == nil }
-        DispatchQueue.global(qos: .userInitiated).async {
-            let found = GameSetup.scan(roots, depth: depth).filter { missing.contains($0.key) }
-            var copied: [String] = [], failure: String?
-            if !found.isEmpty { DispatchQueue.main.async { working = "Copying…" } }
-            for (g, src) in found.sorted(by: { $0.key.rawValue < $1.key.rawValue }) {
-                do { try GameSetup.importGame(g, from: src); copied.append(g.short) } catch { failure = error.localizedDescription }
-            }
-            DispatchQueue.main.async {
-                working = nil
-                m.refreshGames()
-                m.tick += 1
-                if let failure { m.say(failure, ok: false) }
-                else if copied.isEmpty { m.say("Couldn't find the game there. Try Choose folder…", ok: false) }
-                else { m.say("\(copied.joined(separator: " + ")) ready ✓") }
             }
         }
     }
