@@ -18,7 +18,7 @@ if [[ ! -f "$LIB" ]]; then
 fi
 
 mkdir -p "$GAPP/Contents/Resources/lib"
-cp "$LIB" "$GAPP/Contents/Resources/lib/libgzh_live.dylib"
+[[ "$LIB" -ef "$GAPP/Contents/Resources/lib/libgzh_live.dylib" ]] || cp "$LIB" "$GAPP/Contents/Resources/lib/libgzh_live.dylib"
 if ! grep -q libgzh_live "$RUN"; then
     /usr/bin/sed -i '' 's|^# GeneralsX @bugfix fbraz3 20/03/2026 DXVK requires|# Generals ZeroHour Tool: Live Game helper (single-player cash, refused online)\
 if [[ -f "${LIB_DIR}/libgzh_live.dylib" ]]; then export DYLD_INSERT_LIBRARIES="${DYLD_INSERT_LIBRARIES:+${DYLD_INSERT_LIBRARIES}:}${LIB_DIR}/libgzh_live.dylib"; fi\
