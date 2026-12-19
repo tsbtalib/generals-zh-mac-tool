@@ -11,7 +11,7 @@ I wanted to play **C&C Generals: Zero Hour** on my M1 MacBook the same way I use
 Grab the latest from **[Releases](https://github.com/tsbtalib/generals-zh-mac-tool/releases/latest)**:
 
 ### 🎮 Easiest: one-click setup
-**`Generals Zero Hour Setup v1.2.pkg`**: double-click it and you get the game engine ([GeneralsX](https://github.com/fbraz3/GeneralsX)) and this tool, with Live Game already turned on.
+**`Generals-Zero-Hour-Setup-v1.2.pkg`**: double-click it and you get the game engine ([GeneralsX](https://github.com/fbraz3/GeneralsX)) and this tool, with Live Game already turned on.
 
 When the tool opens it says **"Let's find your game"**. Click **Find automatically** and it grabs your copy from Steam, CrossOver / Whisky, a USB drive or Downloads. Then **Best settings → Play**. That's it 🚀
 
